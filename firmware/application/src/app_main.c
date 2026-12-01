@@ -1,3 +1,7 @@
+#include "authenticator/authenticator.h"
+#include "authenticator/transport.h"
+#include "authenticator/nfc.h"
+#include "nrf_crypto.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1048,6 +1052,11 @@ static void run_button_function_by_settings(settings_button_function_t sbf) {
 static void button_press_process(void) {
     // Make sure that one of the AB buttons has a click event
     if (m_is_b_btn_release || m_is_a_btn_release) {
+        if (authenticator_touch()) {
+            m_is_a_btn_release = m_is_b_btn_release = false;
+            sleep_timer_start(SLEEP_DELAY_MS_BUTTON_CLICK);
+            return;
+        }
         if (battery_status_display_cancel_on_button()) {
             battery_status_display_on_button_cancel();
             return;
@@ -1150,6 +1159,10 @@ int main(void) {
     bsp_timer_start();        // Start BSP TIMER and prepare it for processing business logic
     button_init();            // Button initialization for handling business logic
     sleep_timer_init();       // Soft timer initialization for hibernation
+    APP_ERROR_CHECK(nrf_crypto_init());
+    if (!authenticator_init()) {
+        NRF_LOG_ERROR("Authenticator initialization failed; authentication disabled");
+    }
     tag_emulation_init();     // Analog card initialization
     rgb_marquee_init();       // Light effect initialization
 
@@ -1192,6 +1205,9 @@ int main(void) {
         while (NRF_LOG_PROCESS());
         // USB event process
         while (app_usbd_event_queue_process());
+        authenticator_tick();
+        auth_hid_poll();
+        auth_nfc_poll();
         // WDT refresh
         bsp_wdt_feed();
         // No task to process, system sleep enter.

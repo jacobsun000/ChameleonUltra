@@ -375,6 +375,7 @@ class TagSpecificType(enum.IntEnum):
     # ISO14443-4 T=CL emulation
     HF14A_4 = 3000
     SEOS = 3001
+    AUTHENTICATOR = 3002
 
     @staticmethod
     def list(exclude_meta=True):
@@ -455,6 +456,8 @@ class TagSpecificType(enum.IntEnum):
             return "NTAG 210"
         elif self == TagSpecificType.NTAG_212:
             return "NTAG 212"
+        elif self == TagSpecificType.AUTHENTICATOR:
+            return "FIDO2 / OATH authenticator"
         elif self == TagSpecificType.SEOS:
             return "SEOS"
         elif self < TagSpecificType.OLD_TAG_TYPES_END:

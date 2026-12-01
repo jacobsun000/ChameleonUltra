@@ -1,3 +1,4 @@
+#include "authenticator/transport.h"
 #include "usb_main.h"
 #include "syssleep.h"
 #include "dataframe.h"
@@ -84,6 +85,9 @@ static void cdc_acm_user_ev_handler(app_usbd_class_inst_t const *p_inst, app_usb
 
 static void usbd_user_ev_handler(app_usbd_event_type_t event) {
     switch (event) {
+        case APP_USBD_EVT_DRV_RESET:
+            auth_usb_reset();
+            break;
         case APP_USBD_EVT_DRV_SUSPEND:
             NRF_LOG_INFO("USB SUSPEND");
             break;
@@ -93,10 +97,12 @@ static void usbd_user_ev_handler(app_usbd_event_type_t event) {
             break;
 
         case APP_USBD_EVT_STARTED:
+            auth_usb_start();
             NRF_LOG_INFO("USB STARTED");
             break;
 
         case APP_USBD_EVT_STOPPED:
+            auth_usb_stop();
             NRF_LOG_INFO("USB STOPPED");
             app_usbd_disable();
             break;
@@ -146,6 +152,7 @@ void usb_cdc_init(void) {
     app_usbd_class_inst_t const *class_cdc_acm = app_usbd_cdc_acm_class_inst_get(&m_app_cdc_acm);
     ret = app_usbd_class_append(class_cdc_acm);
     APP_ERROR_CHECK(ret);
+    auth_usb_append();
 }
 
 void usb_cdc_write(const void *p_buf, uint16_t length) {

@@ -9,6 +9,15 @@ SRC_FILES += \
   $(SRC_COMMON)/hw_connect.c \
   $(SRC_COMMON)/libc_nano_stubs.c \
   $(PROJ_DIR)/app_main.c \
+  $(PROJ_DIR)/authenticator/authenticator.c \
+  $(PROJ_DIR)/authenticator/cbor.c \
+  $(PROJ_DIR)/authenticator/platform_common.c \
+  $(PROJ_DIR)/authenticator/platform_nrf.c \
+  $(PROJ_DIR)/authenticator/oath_sha1.c \
+  $(PROJ_DIR)/authenticator/transport.c \
+  $(PROJ_DIR)/authenticator/hid.c \
+  $(PROJ_DIR)/authenticator/usb.c \
+  $(PROJ_DIR)/authenticator/nfc.c \
   $(PROJ_DIR)/app_cmd.c \
   $(PROJ_DIR)/ble_main.c \
   $(PROJ_DIR)/rfid_main.c \
@@ -68,6 +77,8 @@ SRC_FILES += \
   $(SDK_ROOT)/components/libraries/scheduler/app_scheduler.c \
   $(SDK_ROOT)/components/libraries/timer/app_timer2.c \
   $(SDK_ROOT)/components/libraries/usbd/app_usbd.c \
+  $(SDK_ROOT)/components/libraries/usbd/class/hid/app_usbd_hid.c \
+  $(SDK_ROOT)/components/libraries/usbd/class/hid/generic/app_usbd_hid_generic.c \
   $(SDK_ROOT)/components/libraries/usbd/class/cdc/acm/app_usbd_cdc_acm.c \
   $(SDK_ROOT)/components/libraries/usbd/app_usbd_core.c \
   $(SDK_ROOT)/components/libraries/usbd/app_usbd_serial_num.c \
@@ -186,6 +197,8 @@ SRC_FILES += \
 # Include folders common to all targets
 INC_FOLDERS += \
   ${PROJ_DIR} \
+  ${PROJ_DIR}/authenticator \
+  $(SDK_ROOT)/external/nrf_oberon/include \
   ${SRC_COMMON} \
   ${PROJ_DIR}/bsp/ \
   ${PROJ_DIR}/utils/ \

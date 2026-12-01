@@ -1,3 +1,4 @@
+#include "authenticator/nfc.h"
 #include "fds_util.h"
 #include "bsp_time.h"
 #include "bsp_delay.h"
@@ -1534,6 +1535,9 @@ static nfc_tag_14a_coll_res_reference_t *get_coll_res_data(bool write) {
             break;
         case TAG_TYPE_HF14A_4:
             info = nfc_tag_14a_4_get_coll_res();
+            break;
+        case TAG_TYPE_AUTHENTICATOR:
+            info = auth_nfc_coll();
             break;
         case TAG_TYPE_SEOS:
             info = nfc_tag_seos_get_coll_res();

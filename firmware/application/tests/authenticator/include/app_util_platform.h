@@ -1,0 +1,9 @@
+#define CRITICAL_REGION_ENTER()                                                                    \
+    do {                                                                                           \
+    } while (0)
+#define CRITICAL_REGION_EXIT()                                                                     \
+    do {                                                                                           \
+    } while (0)
+#define __DMB()                                                                                    \
+    do {                                                                                           \
+    } while (0)

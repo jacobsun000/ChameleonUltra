@@ -1,0 +1,2 @@
+# Optional dependencies for chameleon_authenticator.py (Python >= 3.10).
+fido2>=2.0,<3

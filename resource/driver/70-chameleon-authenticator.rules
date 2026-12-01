@@ -1,0 +1,3 @@
+# Allow the active local desktop session to access the Chameleon FIDO HID interface.
+# Install under /etc/udev/rules.d, reload udev rules, then reconnect the device.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="6868", ATTRS{idProduct}=="8686", TAG+="uaccess"
